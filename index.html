@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diccionario Morse - Dioses Cruz</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="book-container">
+    <div class="book">
+
+      <header>
+        <h1>DICCIONARIO MORSE</h1>
+        <p>Traducción al Código Morse Internacional</p>
+      </header>
+
+      <div class="tabs">
+        <button class="tab active" onclick="mostrarPagina('introduccion')">Introducción</button>
+        <button class="tab" onclick="mostrarPagina('abecedario')">Abecedario Morse</button>
+        <button class="tab" onclick="mostrarPagina('diccionario')">Diccionario</button>
+        <button class="tab" onclick="mostrarPagina('traductor')">Traductor</button>
+      </div>
+
+      <!-- PÁGINA 1: INTRODUCCIÓN -->
+      <section id="pagina-introduccion" class="pagina active">
+        <div class="intro-texto">
+          <h2>Bienvenido al Diccionario Morse</h2>
+          <p>Este diccionario ha sido creado para preservar y facilitar el uso del código Morse, un sistema de comunicación que fue fundamental en la historia de la humanidad a través de telégrafos, radio y señales.</p>
+          
+          <p>Con esta herramienta puedes consultar rápidamente la traducción de palabras comunes del español al código Morse y también traducir cualquier texto o código Morse de forma automática y bidireccional.</p>
+          
+          <p>El propósito principal de este diccionario es que la clave Morse no se pierda con el paso del tiempo. Mantener vivo este conocimiento permite seguir practicando una forma de comunicación sencilla, precisa y universal que ha servido durante más de 170 años en momentos importantes de la historia.</p>
+          
+          <h3>Qué puedes hacer</h3>
+          <ul>
+            <li>Consultar el abecedario completo, números y signos básicos en código Morse en la pestaña "Abecedario Morse" (la primera después de la introducción).</li>
+            <li>Buscar cualquier palabra en la pestaña "Diccionario" y ver su equivalente exacto en código Morse.</li>
+            <li>Escribir texto normal o código Morse en la pestaña "Traductor" y obtener la conversión automática a la dirección contraria.</li>
+            <li>Consultar más de 50 palabras y expresiones comunes ordenadas por importancia en la pestaña "Diccionario".</li>
+          </ul>
+          
+          <h3>Qué no puedes hacer</h3>
+          <ul>
+            <li>Traducir Morse a Morse o texto a texto. El traductor detecta automáticamente el tipo de entrada y siempre convierte a la dirección opuesta.</li>
+            <li>Usar caracteres especiales que no estén definidos en el diccionario (aparecerá un signo de interrogación ? en su lugar).</li>
+            <li>Esperar sonidos o reproducción de pitidos, ya que esta versión está diseñada exclusivamente para lectura y práctica visual.</li>
+          </ul>
+          
+          <p>Espero que esta herramienta te sea útil para aprender, practicar y mantener viva la clave Morse.</p>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2: ABECEDARIO MORSE -->
+      <section id="pagina-abecedario" class="pagina">
+        <h2>Abecedario completo en Código Morse</h2>
+        <p>Letras, números y signos básicos del código Morse internacional.</p>
+        
+        <div class="abecedario-tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Caracter</th>
+                <th>Código Morse</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-abecedario"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PÁGINA 3: DICCIONARIO -->
+      <section id="pagina-diccionario" class="pagina">
+        <h2>Buscador de palabras</h2>
+        <div class="search-container">
+          <input type="text" id="buscar" placeholder="Escribe una palabra para buscar..." onkeyup="buscarPalabra()">
+        </div>
+
+        <div id="resultado-busqueda" class="resultado-busqueda"></div>
+
+        <h2>Palabras y expresiones comunes</h2>
+        <div id="lista-diccionario" class="grid-diccionario"></div>
+      </section>
+
+      <!-- PÁGINA 4: TRADUCTOR -->
+      <section id="pagina-traductor" class="pagina">
+        <div class="traductor-area">
+          <label for="texto-entrada">Entrada (texto o código Morse)</label>
+          <textarea id="texto-entrada" rows="6" placeholder="Ejemplo: hola   o   .... --- .-.. .-"></textarea>
+
+          <button onclick="traducirAutomatico()" class="btn-traducir">Traducir automáticamente</button>
+
+          <div id="salida-traductor" class="salida">
+            <strong>Resultado:</strong><br>
+            <span id="texto-resultado">Escribe algo y pulsa el botón para traducir</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        DIOSES CRUZ • 2026
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

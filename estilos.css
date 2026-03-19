@@ -1,0 +1,283 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #0f0a05;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #2c1f14;
+}
+
+.book-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 20px 10px;
+  min-height: 100vh;
+}
+
+.book {
+  background: #f8f0e0;
+  border: 30px solid #2c1f14;
+  box-shadow: 0 0 30px rgba(0,0,0,0.7);
+  padding: 50px 60px;
+  min-height: calc(100vh - 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 3.8rem;
+  color: #3f2a1f;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 1.35rem;
+  color: #5c4033;
+  font-style: italic;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0 35px;
+  border-bottom: 5px solid #3f2a1f;
+  gap: 8px;
+}
+
+.tab {
+  padding: 14px 32px;
+  font-size: 1.4rem;
+  background: #e8d9c2;
+  border: 4px solid #3f2a1f;
+  border-bottom: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  background: #f8f0e0;
+  font-weight: bold;
+}
+
+.tab:hover:not(.active) {
+  background: #f0e4d0;
+}
+
+.pagina {
+  display: none;
+  min-height: 500px;
+}
+
+.pagina.active {
+  display: block;
+}
+
+/* INTRODUCCIÓN */
+.intro-texto {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.intro-texto h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #3f2a1f;
+}
+
+.intro-texto h3 {
+  font-size: 1.5rem;
+  margin: 25px 0 12px;
+  color: #5c4033;
+}
+
+.intro-texto ul {
+  margin-left: 25px;
+  margin-bottom: 20px;
+}
+
+.intro-texto li {
+  margin-bottom: 8px;
+}
+
+/* DICCIONARIO - Buscador y lista */
+.search-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+#buscar {
+  width: 75%;
+  max-width: 650px;
+  padding: 16px 20px;
+  font-size: 1.45rem;
+  border: 4px solid #3f2a1f;
+  background: white;
+}
+
+.resultado-busqueda {
+  font-size: 2.6rem;
+  padding: 25px;
+  background: white;
+  border: 5px solid #3f2a1f;
+  margin: 25px 0;
+  min-height: 110px;
+  text-align: center;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin: 40px 0 20px;
+  color: #3f2a1f;
+}
+
+.grid-diccionario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.item-dic {
+  background: white;
+  padding: 18px;
+  border: 4px solid #3f2a1f;
+  font-size: 1.3rem;
+}
+
+.item-dic strong {
+  display: block;
+  font-size: 1.55rem;
+  color: #3f2a1f;
+  margin-bottom: 6px;
+}
+
+.item-dic span {
+  font-family: monospace;
+  color: #5c4033;
+}
+
+/* ABECEDARIO MORSE - Tabla */
+.abecedario-tabla {
+  margin: 30px 0;
+  overflow-x: auto;
+}
+
+.abecedario-tabla table {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: white;
+  border: 5px solid #3f2a1f;
+}
+
+.abecedario-tabla th,
+.abecedario-tabla td {
+  padding: 16px 24px;
+  border: 2px solid #3f2a1f;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.abecedario-tabla th {
+  background: #e8d9c2;
+  font-weight: bold;
+  color: #3f2a1f;
+}
+
+.abecedario-tabla td {
+  font-family: monospace;
+  color: #2c1f14;
+}
+
+/* TRADUCTOR */
+.traductor-area {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+label {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: #3f2a1f;
+}
+
+#texto-entrada {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.35rem;
+  font-family: monospace;
+  border: 5px solid #3f2a1f;
+  background: white;
+  min-height: 160px;
+  margin-bottom: 20px;
+}
+
+.btn-traducir {
+  display: block;
+  margin: 25px auto;
+  padding: 16px 60px;
+  font-size: 1.4rem;
+  background: #3f2a1f;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-traducir:hover {
+  background: #5c4033;
+}
+
+.salida {
+  background: white;
+  border: 5px solid #3f2a1f;
+  padding: 25px;
+  font-size: 1.45rem;
+  min-height: 140px;
+  font-family: monospace;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 1.1rem;
+  color: #5c4033;
+  font-style: italic;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .book {
+    padding: 30px 20px;
+    border-width: 20px;
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+  }
+  
+  .tab {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+  }
+  
+  .grid-diccionario {
+    grid-template-columns: 1fr;
+  }
+}
